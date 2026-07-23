@@ -1,0 +1,506 @@
+/* ============================================
+   RESET & BASE
+   ============================================ */
+html {
+    scroll-behavior: smooth;
+    background-color: #111;
+}
+
+::selection {
+    background-color: #fff;
+    color: #000;
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover { background: #22d3ee; }
+
+/* ============================================
+   CUSTOM CURSOR
+   ============================================ */
+* { pointer-events: all; }
+
+/* .custom-cursor {
+    position: fixed;
+    width: 32px;
+    height: 32px;
+    border: 1.5px solid rgba(34, 211, 238, 0.7);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    will-change: transform;
+}
+
+.custom-cursor-dot {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: #22d3ee;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.1s ease, height 0.1s ease;
+    will-change: transform;
+}
+
+.custom-cursor.hovered {
+    width: 52px;
+    height: 52px;
+    background: rgba(34, 211, 238, 0.08);
+    border-color: rgba(34, 211, 238, 1);
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.3);
+}
+
+.custom-cursor-dot.hovered {
+    width: 4px;
+    height: 4px;
+} */
+
+/* ============================================
+   PAGE ANIMATIONS
+   ============================================ */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up {
+    animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Scroll-triggered reveal */
+/* .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+} */
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============================================
+   VIEW TRANSITIONS
+   ============================================ */
+::view-transition-old(root) {
+    animation: fade-out 0.3s ease forwards;
+}
+::view-transition-new(root) {
+    animation: slide-up-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fade-out {
+    to { opacity: 0; }
+}
+
+@keyframes slide-up-in {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   TYPED CURSOR BLINK
+   ============================================ */
+.typed-cursor {
+    display: inline-block;
+    color: #22d3ee;
+    font-weight: 300;
+    animation: blink 1s step-end infinite;
+    margin-left: 2px;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+}
+
+/* ============================================
+   MOBILE MENU
+   ============================================ */
+.mobile-menu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    opacity: 0;
+}
+
+.mobile-menu.open {
+    max-height: 400px;
+    opacity: 1;
+}
+
+/* Hamburger animation */
+#hamburger.open .hamburger-line:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+#hamburger.open .hamburger-line:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+#hamburger.open .hamburger-line:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ============================================
+   SOCIAL BUTTONS
+   ============================================ */
+.social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #9ca3af;
+    transition: all 0.3s ease;
+    background: transparent;
+}
+
+.social-btn:hover {
+    color: #22d3ee;
+    border-color: #22d3ee;
+    box-shadow: 0 0 16px rgba(34, 211, 238, 0.35);
+    transform: translateY(-2px);
+}
+
+/* ============================================
+   STATS CARDS ISI
+   ============================================ */
+.stats-card {
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stats-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(34, 211, 238, 0.1);
+}
+
+.counter::after {
+    content: '+';
+    font-size: 0.7em;
+    color: #22d3ee;
+}
+
+/* ============================================
+   SKILL BARS
+   ============================================ */
+.skill-bar-bg {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 9999px;
+    overflow: hidden;
+}
+
+.skill-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #22d3ee, #06b6d4);
+    border-radius: 9999px;
+    transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 0 10px rgba(34, 211, 238, 0.4);
+}
+
+.skill-item {
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.skill-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* ============================================
+   TECH BADGES
+   ============================================ */
+.tech-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    border: 1px solid rgba(34, 211, 238, 0.25);
+    background: rgba(34, 211, 238, 0.05);
+    color: #22d3ee;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: all 0.2s ease;
+}
+
+.tech-badge:hover {
+    background: rgba(34, 211, 238, 0.15);
+    border-color: rgba(34, 211, 238, 0.6);
+    box-shadow: 0 0 12px rgba(34, 211, 238, 0.2);
+    transform: translateY(-1px);
+}
+
+/* ============================================
+   CONTACT LINKS
+   ============================================ */
+.contact-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.contact-link:hover {
+    border-color: rgba(34, 211, 238, 0.3);
+    background: rgba(34, 211, 238, 0.05);
+    transform: translateX(4px);
+}
+
+.contact-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #22d3ee;
+    flex-shrink: 0;
+    transition: background 0.3s ease;
+}
+
+.contact-link:hover .contact-icon {
+    background: rgba(34, 211, 238, 0.1);
+}
+
+/* ============================================
+   PROJECT PAGE
+   ============================================ */
+
+/* Filter Buttons */
+.filter-btn {
+    padding: 8px 20px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: transparent;
+    color: #9ca3af;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: none;
+    transition: all 0.25s ease;
+}
+
+.filter-btn:hover {
+    border-color: rgba(34, 211, 238, 0.4);
+    color: #22d3ee;
+}
+
+.filter-btn.active {
+    background: #22d3ee;
+    border-color: #22d3ee;
+    color: #000;
+    font-weight: 600;
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.3);
+}
+
+/* Project Card */
+.project-card {
+    background: #0d0d0d;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.35s ease,
+                border-color 0.35s ease,
+                opacity 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(34, 211, 238, 0.25);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(34, 211, 238, 0.06);
+}
+
+.project-card--add {
+    border-style: dashed;
+    border-color: rgba(255,255,255,0.06);
+    min-height: 300px;
+}
+
+.project-card--add:hover {
+    border-color: rgba(34, 211, 238, 0.2);
+    transform: none;
+    box-shadow: none;
+}
+
+/* Project Image Area */
+.project-img-wrap {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+    background: #161616;
+}
+
+.project-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+    filter: grayscale(30%) brightness(0.85);
+}
+
+.project-card:hover .project-img-wrap img {
+    transform: scale(1.05);
+    filter: grayscale(0%) brightness(1);
+}
+
+.project-img-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: repeating-linear-gradient(
+        45deg,
+        #161616,
+        #161616 10px,
+        #181818 10px,
+        #181818 20px
+    );
+}
+
+/* Project Card Overlay (shows on hover) */
+.project-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.project-card:hover .project-overlay {
+    opacity: 1;
+}
+
+.project-overlay-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 18px;
+    border-radius: 9999px;
+    background: #22d3ee;
+    color: #000;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.project-overlay-btn:hover {
+    background: #67e8f9;
+    transform: scale(1.05);
+}
+
+.project-overlay-btn--ghost {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.4);
+}
+
+.project-overlay-btn--ghost:hover {
+    background: rgba(255,255,255,0.1);
+    transform: scale(1.05);
+}
+
+/* Project Card Body */
+.project-body {
+    padding: 20px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.project-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.project-desc {
+    font-size: 0.85rem;
+    color: #6b7280;
+    line-height: 1.6;
+    flex: 1;
+    margin-bottom: 16px;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.project-tags .tech-badge {
+    font-size: 0.72rem;
+    padding: 4px 10px;
+}
+
+/* Project Category Tags */
+.project-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 9999px;
+}
+
+.project-tag--blue {
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.project-tag--purple {
+    background: rgba(168, 85, 247, 0.15);
+    color: #c084fc;
+    border: 1px solid rgba(168, 85, 247, 0.2);
+}
+
+.project-tag--cyan {
+    background: rgba(34, 211, 238, 0.12);
+    color: #22d3ee;
+    border: 1px solid rgba(34, 211, 238, 0.2);
+}

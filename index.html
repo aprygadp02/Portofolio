@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahmad Prayoga Dwi Pratama | Portfolio</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#111] text-white font-sans min-h-screen flex flex-col justify-center items-center p-4 md:p-8">
+
+    <!-- Custom Cursor -->
+    <!-- <div id="cursor" class="custom-cursor"></div>
+    <div id="cursor-dot" class="custom-cursor-dot"></div> -->
+
+    <div class="w-full max-w-6xl bg-[#0d0d0d] rounded-[32px] border-8 border-white overflow-hidden shadow-2xl animate-fade-in">
+
+        <!-- NAVBAR -->
+        <nav class="flex justify-between items-center px-8 md:px-12 py-6 relative">
+            <div class="text-2xl font-bold tracking-tighter cursor-pointer hover:opacity-80 transition">
+                <svg class="w-8 h-8 invert" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 22H22L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M12 2V18" stroke="currentColor" stroke-width="2"/>
+                </svg>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-400">
+                <a href="index.html" class="text-white hover:text-white transition relative after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-[2px] after:bg-white">Home</a>
+                <a href="#about" class="hover:text-white transition relative group">
+                    About Me
+                    <span class="absolute bottom-[-4px] left-0 w-0 h-[2px] bg-cyan-400 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#skills" class="hover:text-white transition relative group">
+                    Skills
+                    <span class="absolute bottom-[-4px] left-0 w-0 h-[2px] bg-cyan-400 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="project.html" class="hover:text-white transition relative group">
+                    Works
+                    <span class="absolute bottom-[-4px] left-0 w-0 h-[2px] bg-cyan-400 transition-all duration-300 group-hover:w-full group-hover:shadow-[0_0_8px_#22d3ee]"></span>
+                </a>
+                <a href="#contact" class="hover:text-white transition relative group">
+                    Contact
+                    <span class="absolute bottom-[-4px] left-0 w-0 h-[2px] bg-cyan-400 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#" class="hover:text-white transition relative group">
+                    Certificates
+                    <span class="absolute botton-[-4px] left-o w-0 h-[2px] bg-cyan-400 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+            </div>
+
+            <a href="project.html" class="hidden md:block bg-white text-black px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-transparent hover:text-white border border-white transition-all duration-300 hover:shadow-[0_0_20px_rgba(255,255,255,0.6)]">
+                Project
+            </a>
+
+            <!-- Hamburger Button (Mobile) -->
+            <button id="hamburger" class="md:hidden flex flex-col gap-1.5 p-2 z-50" aria-label="Toggle menu">
+                <span class="hamburger-line block w-6 h-0.5 bg-white transition-all duration-300"></span>
+                <span class="hamburger-line block w-6 h-0.5 bg-white transition-all duration-300"></span>
+                <span class="hamburger-line block w-6 h-0.5 bg-white transition-all duration-300"></span>
+            </button>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu md:hidden px-8 py-6 flex flex-col gap-5 text-gray-300 text-base font-medium border-t border-white/10">
+            <a href="index.html" class="hover:text-white transition">Home</a>
+            <a href="#about" class="hover:text-white transition mobile-nav-link">About Me</a>
+            <a href="#skills" class="hover:text-white transition mobile-nav-link">Skills</a>
+            <a href="project.html" class="hover:text-white transition">Works</a>
+            <a href="#contact" class="hover:text-white transition mobile-nav-link">Contact</a>
+            <a href="project.html" class="mt-2 bg-white text-black px-5 py-2.5 rounded-full text-sm font-semibold w-fit">Project</a>
+        </div>
+
+        <!-- HERO SECTION -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-end relative min-h-[550px] px-8 md:px-12 pb-0">
+
+            <div class="lg:col-span-7 pb-16 z-10">
+                <h1 class="text-6xl md:text-8xl font-bold tracking-tight leading-[0.9] mb-6">
+                    Ahmad Prayoga <br>
+                    <span class="font-light text-gray-400">Dwi Pratama</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-500 font-light tracking-wide min-h-[2rem]">
+                    <span id="typed-text" class="text-cyan-400"></span><span class="typed-cursor">|</span>
+                </p>
+
+                <!-- Social Links -->
+                <div class="flex items-center gap-4 mt-8">
+                    <a href="https://github.com/" target="_blank" class="social-btn group" aria-label="GitHub">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                    </a>
+                    <a href="https://linkedin.com/" target="_blank" class="social-btn group" aria-label="LinkedIn">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    </a>
+                    <a href="mailto:yoga@email.com" class="social-btn group" aria-label="Email">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+                    </a>
+                    <a href="https://wa.me/628xxxxxxxxx" target="_blank" class="social-btn group" aria-label="WhatsApp">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 relative flex justify-end items-end h-full overflow-hidden group">
+                <div class="absolute inset-0 bg-radial from-cyan-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none blur-xl"></div>
+                <img src="/Pictures/Portofolio.jpeg"
+                     alt="Yoga"
+                     class="w-full max-w-[420px] object-cover filter grayscale contrast-125 brightness-90 transition-all duration-700 group-hover:scale-102 group-hover:brightness-100 group-hover:drop-shadow-[0_0_35px_rgba(34,211,238,0.3)]">
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="w-full max-w-6xl grid grid-cols-1 md:grid-cols-12 gap-8 mt-20 px-4">
+        <div class="md:col-span-4">
+            <span class="text-xs font-semibold text-cyan-400 tracking-widest uppercase">01 — About</span>
+            <h2 class="text-2xl font-black uppercase tracking-wider text-white mt-2">Tentang Saya</h2>
+        </div>
+        <div class="md:col-span-8">
+            <p class="text-2xl md:text-3xl text-gray-300 leading-relaxed font-normal">
+                Hi, it's me! Welcome to my Portfolio. My name is <span class="text-white font-semibold">Ahmad Prayoga Dwi Pratama</span>, a Bachelor of Informatics Engineering who loves building clean and functional web experiences.
+            </p>
+        </div>
+    </section>
+
+    <!-- STATS COUNTER SECTION -->
+    <section class="w-full max-w-6xl mt-16 px-4">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div class="stats-card rounded-2xl border border-white/10 bg-white/5 p-6 text-center hover:border-cyan-400/50 transition-all duration-300">
+                <div class="text-4xl font-black text-white counter" data-target="4">0</div>
+                <div class="text-sm text-gray-400 mt-1 font-medium">Projects</div>
+            </div>
+            <div class="stats-card rounded-2xl border border-white/10 bg-white/5 p-6 text-center hover:border-cyan-400/50 transition-all duration-300">
+                <div class="text-4xl font-black text-white counter" data-target="4">0</div>
+                <div class="text-sm text-gray-400 mt-1 font-medium">Years Learning</div>
+            </div>
+            <div class="stats-card rounded-2xl border border-white/10 bg-white/5 p-6 text-center hover:border-cyan-400/50 transition-all duration-300">
+                <div class="text-4xl font-black text-white counter" data-target="5">0</div>
+                <div class="text-sm text-gray-400 mt-1 font-medium">Certificates</div>
+            </div>
+            <div class="stats-card rounded-2xl border border-white/10 bg-white/5 p-6 text-center hover:border-cyan-400/50 transition-all duration-300">
+                <div class="text-4xl font-black text-white counter" data-target="6">0</div>
+                <div class="text-sm text-gray-400 mt-1 font-medium">Tech Learned</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="w-full max-w-6xl mt-20 px-4">
+        <div class="mb-10">
+            <span class="text-xs font-semibold text-cyan-400 tracking-widest uppercase">02 — Skills</span>
+            <h2 class="text-2xl font-black uppercase tracking-wider text-white mt-2">Tech Stack</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="skill-item">
+                <div class="flex justify-between mb-2">
+                    <span class="text-sm font-semibold text-white">HTML / CSS</span>
+                    <span class="text-sm text-cyan-400">90%</span>
+                </div>
+                <div class="skill-bar-bg">
+                    <div class="skill-bar" data-width="90"></div>
+                </div>
+            </div>
+            <div class="skill-item">
+                <div class="flex justify-between mb-2">
+                    <span class="text-sm font-semibold text-white">JavaScript</span>
+                    <span class="text-sm text-cyan-400">50%</span>
+                </div>
+                <div class="skill-bar-bg">
+                    <div class="skill-bar" data-width="50"></div>
+                </div>
+            </div>
+            <div class="skill-item">
+                <div class="flex justify-between mb-2">
+                    <span class="text-sm font-semibold text-white">PHP / Laravel</span>
+                    <span class="text-sm text-cyan-400">60%</span>
+                </div>
+                <div class="skill-bar-bg">
+                    <div class="skill-bar" data-width="50"></div>
+                </div>
+            </div>
+            <div class="skill-item">
+                <div class="flex justify-between mb-2">
+                    <span class="text-sm font-semibold text-white">React / Vue.js</span>
+                    <span class="text-sm text-cyan-400">50%</span>
+                </div>
+                <div class="skill-bar-bg">
+                    <div class="skill-bar" data-width="50"></div>
+                </div>
+            </div>
+            <div class="skill-item">
+                <div class="flex justify-between mb-2">
+                    <span class="text-sm font-semibold text-white">MySQL / Database</span>
+                    <span class="text-sm text-cyan-400">75%</span>
+                </div>
+                <div class="skill-bar-bg">
+                    <div class="skill-bar" data-width="75"></div>
+                </div>
+            </div>
+            <div class="skill-item">
+                <div class="flex justify-between mb-2">
+                    <span class="text-sm font-semibold text-white">Vanilla CSS</span>
+                    <span class="text-sm text-cyan-400">80%</span>
+                </div>
+                <div class="skill-bar-bg">
+                    <div class="skill-bar" data-width="80"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tech Badge Pills -->
+        <div class="flex flex-wrap gap-3 mt-10">
+            <span class="tech-badge">HTML5</span>
+            <span class="tech-badge">CSS3</span>
+            <span class="tech-badge">JavaScript</span>
+            <span class="tech-badge">PHP</span>
+            <span class="tech-badge">Laravel</span>
+            <span class="tech-badge">React</span>
+            <span class="tech-badge">Vue.js</span>
+            <span class="tech-badge">Tailwind CSS</span>
+            <span class="tech-badge">MySQL</span>
+            <span class="tech-badge">Git</span>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="w-full max-w-6xl mt-20 mb-16 px-4">
+        <div class="mb-10">
+            <span class="text-xs font-semibold text-cyan-400 tracking-widest uppercase">03 — Contact</span>
+            <h2 class="text-2xl font-black uppercase tracking-wider text-white mt-2">Hubungi Saya</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+            <div>
+                <p class="text-gray-400 text-lg leading-relaxed mb-8">
+                    Tertarik untuk berkolaborasi atau punya pertanyaan? Jangan ragu untuk menghubungi saya melalui salah satu channel di bawah ini.
+                </p>
+                <div class="flex flex-col gap-4">
+                    <a href="mailto:ahmadprayogagates@gmail.com" class="contact-link group">
+                        <div class="contact-icon">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+                        </div>
+                        <div>
+                            <div class="text-xs text-gray-500 uppercase tracking-wider">Email</div>
+                            <div class="text-white group-hover:text-cyan-400 transition-colors font-medium">yoga@email.com</div>
+                        </div>
+                    </a>
+                    <a href="https://wa.me/6282236374356" target="_blank" class="contact-link group">
+                        <div class="contact-icon">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        </div>
+                        <div>
+                            <div class="text-xs text-gray-500 uppercase tracking-wider">WhatsApp</div>
+                            <div class="text-white group-hover:text-cyan-400 transition-colors font-medium">+62 8xx-xxxx-xxxx</div>
+                        </div>
+                    </a>
+                    <a href="https://www.linkedin.com/in/ahmad-prayoga-dwi-pratama-4777b0421/" target="_blank" class="contact-link group">
+                        <div class="contact-icon">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        </div>
+                        <div>
+                            <div class="text-xs text-gray-500 uppercase tracking-wider">LinkedIn</div>
+                            <div class="text-white group-hover:text-cyan-400 transition-colors font-medium">Ahmad Prayoga</div>
+                        </div>
+                    </a>
+                    <a href="https://github.com/aprygadp02/" target="_blank" class="contact-link group">
+                        <div class="contact-icon">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                        </div>
+                        <div>
+                            <div class="text-xs text-gray-500 uppercase tracking-wider">GitHub</div>
+                            <div class="text-white group-hover:text-cyan-400 transition-colors font-medium">github.com/yogaprayoga</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Message CTA -->
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-8 flex flex-col gap-4">
+                <h3 class="text-xl font-bold text-white">Kirim Pesan Cepat</h3>
+                <p class="text-gray-500 text-sm">Punya project atau pertanyaan? Langsung hubungi via WhatsApp atau email.</p>
+                <a href="https://wa.me/6282236374356" target="_blank"
+                   class="mt-4 bg-cyan-400 text-black font-bold px-6 py-3 rounded-full text-center hover:bg-cyan-300 transition-all duration-300 hover:shadow-[0_0_25px_rgba(34,211,238,0.4)]">
+                    Chat di WhatsApp
+                </a>
+                <a href="mailto:yoga@email.com"
+                   class="bg-transparent border border-white/20 text-white font-semibold px-6 py-3 rounded-full text-center hover:border-white transition-all duration-300">
+                    Kirim Email
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="w-full max-w-6xl px-4 pb-8 mt-4">
+        <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-gray-500 text-sm">
+            <span>© 2025 Ahmad Prayoga Dwi Pratama</span>
+            <div class="flex gap-6">
+                <a href="https://github.com/" target="_blank" class="hover:text-white transition">GitHub</a>
+                <a href="https://linkedin.com/" target="_blank" class="hover:text-white transition">LinkedIn</a>
+                <a href="project.html" class="hover:text-white transition">Projects</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

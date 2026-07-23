@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Ahmad Prayoga</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#111] text-white font-sans min-h-screen flex flex-col justify-center items-center p-4 md:p-8">
+
+    <!-- Custom Cursor -->
+    <!-- <div id="cursor" class="custom-cursor"></div>
+    <div id="cursor-dot" class="custom-cursor-dot"></div> -->
+
+    <div class="w-full max-w-6xl mx-auto">
+
+        <!-- NAVBAR -->
+        <nav class="flex justify-between items-center px-8 md:px-12 py-6 bg-[#0d0d0d] rounded-[24px] border border-white/10 mb-10 animate-fade-in">
+            <a href="index.html" class="text-2xl font-bold tracking-tighter hover:opacity-80 transition">
+                <svg class="w-8 h-8 invert" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 22H22L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M12 2V18" stroke="currentColor" stroke-width="2"/>
+                </svg>
+            </a>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-400">
+                <a href="index.html" class="hover:text-white transition relative group">
+                    Home
+                    <span class="absolute bottom-[-4px] left-0 w-0 h-[2px] bg-cyan-400 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="index.html#about" class="hover:text-white transition relative group">
+                    About
+                    <span class="absolute bottom-[-4px] left-0 w-0 h-[2px] bg-cyan-400 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="index.html#skills" class="hover:text-white transition relative group">
+                    Skills
+                    <span class="absolute bottom-[-4px] left-0 w-0 h-[2px] bg-cyan-400 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="project.html" class="text-white relative after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-[2px] after:bg-cyan-400">
+                    Works
+                </a>
+                <a href="index.html#contact" class="hover:text-white transition relative group">
+                    Contact
+                    <span class="absolute bottom-[-4px] left-0 w-0 h-[2px] bg-cyan-400 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#" class="hover:text-white transition relative group">
+                    Certificates
+                    <span class="absolute botton-[-4px] left-o w-0 h-[2px] bg-cyan-400 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+            </div>
+
+            <a href="index.html#contact"
+               class="hidden md:block bg-white text-black px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-transparent hover:text-white border border-white transition-all duration-300 hover:shadow-[0_0_20px_rgba(255,255,255,0.6)]">
+                Hire Me
+            </a>
+
+            <!-- Hamburger (Mobile) -->
+            <button id="hamburger" class="md:hidden flex flex-col gap-1.5 p-2 z-50" aria-label="Toggle menu">
+                <span class="hamburger-line block w-6 h-0.5 bg-white transition-all duration-300"></span>
+                <span class="hamburger-line block w-6 h-0.5 bg-white transition-all duration-300"></span>
+                <span class="hamburger-line block w-6 h-0.5 bg-white transition-all duration-300"></span>
+            </button>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu md:hidden px-8 py-4 flex flex-col gap-5 text-gray-300 text-base font-medium bg-[#0d0d0d] rounded-2xl border border-white/10 mb-6">
+            <a href="index.html" class="hover:text-white transition">Home</a>
+            <a href="index.html#about" class="hover:text-white transition">About</a>
+            <a href="index.html#skills" class="hover:text-white transition">Skills</a>
+            <a href="project.html" class="text-cyan-400 font-semibold">Works</a>
+            <a href="index.html#contact" class="hover:text-white transition">Contact</a>
+        </div>
+
+        <!-- PAGE HEADER -->
+        <div class="px-4 mb-14 reveal">
+            <span class="text-xs font-semibold text-cyan-400 tracking-widest uppercase">My Works</span>
+            <h1 class="text-5xl md:text-7xl font-black tracking-tight mt-3 leading-tight">
+                Project <span class="font-light text-gray-500">Terpilih</span>
+            </h1>
+            <p class="text-gray-400 mt-4 text-lg max-w-xl">
+                Beberapa aplikasi dan website yang telah saya bangun selama proses belajar dan pengembangan diri.
+            </p>
+        </div>
+
+        <!-- FILTER TABS -->
+        <div class="flex flex-wrap gap-3 px-4 mb-10 reveal">
+            <button class="filter-btn active" data-filter="all">Semua</button>
+            <button class="filter-btn" data-filter="HTML">HTML</button>
+            <button class="filter-btn" data-filter="Laravel">Laravel</button>
+            <button class="filter-btn" data-filter="MobileProgramming">React Native/ MobileProgramming</button>
+            <button class="filter-btn" data-filter="Soon"> Soon Project is coming.... </button>
+        </div>
+
+
+        <!-- PROJECT GRID -->
+        <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-4">
+
+            <!-- Card 1 -->
+            <div class="project-card reveal" data-category="Laravel">
+                <div class="project-img-wrap">
+                    <div class="project-img-placeholder">
+                        <svg class="w-12 h-12 text-gray-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                            <path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <span class="text-xs text-gray-600 mt-2">Screenshot Coming Soon</span>
+                    </div>
+                    <div class="project-overlay">
+                        <a href="https://github.com/aprygadp02/Sistem-Informasi---Restoran-dan-Cafe" class="project-overlay-btn project-overlay-btn--ghost">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                            GitHub
+                        </a>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="project-tag project-tag--blue">Laravel</span>
+                        <span class="text-xs text-gray-600">2023</span>
+                    </div>
+                    <h3 class="project-title">Sistem Informasi - Restoran dan Cafe</h3>
+                    <p class="project-desc">Sistem Informasi - Restoran-dan-Cafe ini adalah sebuah website manajemen restoran yang menggunakan bahasa pemograman php framework laravel , di dalamnya terdapat fitur create,read,update, dan delete.</p>
+                    <div class="project-tags">
+                        <span class="tech-badge">PHP</span>
+                        <span class="tech-badge">Laravel</span>
+                        <span class="tech-badge">MySQL</span>
+                        <span class="tech-badge">Boostrap</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="project-card reveal" data-category="MobileProgramming">
+                <div class="project-img-wrap">
+                    <div class="project-img-placeholder">
+                        <svg class="w-12 h-12 text-gray-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                            <path d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/>
+                        </svg>
+                        <span class="text-xs text-gray-600 mt-2">Screenshot Coming Soon</span>
+                    </div>
+                    <div class="project-overlay">
+                        <a href="https://github.com/aprygadp02/Y.Store-main" class="project-overlay-btn project-overlay-btn--ghost">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                            GitHub
+                        </a>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="project-tag project-tag--purple">Mobile Programing</span>
+                        <span class="text-xs text-gray-600">2024</span>
+                    </div>
+                    <h3 class="project-title">Y Store</h3>
+                    <p class="project-desc">Aplikasi manajemen tim interaktif dengan fitur drag-and-drop dan kalkulasi performa real-time untuk produktivitas tim.</p>
+                    <div class="project-tags">
+                        <span class="tech-badge">Vue.js</span>
+                        <span class="tech-badge">Node.js</span>
+                        <span class="tech-badge">MongoDB</span>
+                    </div>
+                </div>
+            </div>
+
+            <!--Card 3-->
+              <div class="project-card reveal" data-category="HTML">
+                <div class="project-img-wrap">
+                    <div class="project-img-placeholder">
+                        <svg class="w-12 h-12 text-gray-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                            <path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <span class="text-xs text-gray-600 mt-2">Screenshot Coming Soon</span>
+                    </div>
+                    <div class="project-overlay">
+                        <a href="https://github.com/aprygadp02/CodingCamp-6July26-AhmadPrayogaDwiPratamaa" class="project-overlay-btn project-overlay-btn--ghost">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                            GitHub
+                        </a>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="project-tag project-tag--blue">HTML</span>
+                         <span class="project-tag project-tag--blue">CSS</span>
+                          <span class="project-tag project-tag--blue">JavaScript</span>
+                        <span class="text-xs text-gray-600">2026</span>
+                    </div>
+                    <h3 class="project-title">Expense & Budget Visualizer</h3>
+                    <p class="project-desc">Sistem Informasi - Restoran-dan-Cafe ini adalah sebuah website manajemen restoran yang menggunakan bahasa pemograman php framework laravel , di dalamnya terdapat fitur create,read,update, dan delete.</p>
+                    <div class="project-tags">
+                        <span class="tech-badge">HTML</span>
+                        <span class="tech-badge">Vanilla CSS</span>
+                        <span class="tech-badge">JavaScript</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 — placeholder for next project -->
+            <div class="project-card reveal project-card--add" data-category="Soon">
+                <div class="flex flex-col items-center justify-center h-full gap-3 text-gray-600 py-16">
+                    <div class="w-14 h-14 rounded-full border-2 border-dashed border-gray-700 flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg>
+                    </div>
+                    <span class="text-sm font-medium text-gray-600">More Coming Soon</span>
+                    <span class="text-xs text-gray-700">Stay tuned!</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="mt-20 px-4 pb-8">
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-gray-500 text-sm">
+                <span>© 2025 Ahmad Prayoga Dwi Pratama</span>
+                <div class="flex gap-6">
+                    <a href="https://github.com/" target="_blank" class="hover:text-white transition">GitHub</a>
+                    <a href="https://linkedin.com/" target="_blank" class="hover:text-white transition">LinkedIn</a>
+                    <a href="index.html" class="hover:text-white transition">Home</a>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Filter logic (project page only)
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card[data-category]');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.dataset.filter;
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = '';
+                        setTimeout(() => card.style.opacity = '1', 10);
+                    } else {
+                        card.style.opacity = '0';
+                        setTimeout(() => card.style.display = 'none', 300);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
